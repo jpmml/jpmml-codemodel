@@ -5,10 +5,9 @@
 	<parent>
 		<groupId>org.jpmml</groupId>
 		<artifactId>jpmml-parent</artifactId>
-		<version>1.0.13</version>
+		<version>1.0.23</version>
 	</parent>
 
-	<groupId>org.jpmml</groupId>
 	<artifactId>jpmml-codemodel</artifactId>
 	<version>1.2-SNAPSHOT</version>
 
@@ -20,21 +19,13 @@
 		<license>
 			<name>BSD 3-Clause License</name>
 			<url>http://opensource.org/licenses/BSD-3-Clause</url>
-			<distribution>repo</distribution>
 		</license>
 	</licenses>
-
-	<developers>
-		<developer>
-			<id>villu.ruusmann</id>
-			<name>Villu Ruusmann</name>
-		</developer>
-	</developers>
 
 	<scm>
 		<connection>scm:git:git@github.com:jpmml/jpmml-codemodel.git</connection>
 		<developerConnection>scm:git:git@github.com:jpmml/jpmml-codemodel.git</developerConnection>
-		<url>git://github.com/jpmml/jpmml-codemodel.git</url>
+		<url>https://github.com/jpmml/jpmml-codemodel</url>
 		<tag>HEAD</tag>
 	</scm>
 	<issueManagement>
@@ -75,11 +66,6 @@
 			<scope>test</scope>
 		</dependency>
 	</dependencies>
-
-	<build>
-		<plugins>
-		</plugins>
-	</build>
 
 	<profiles>
 		<profile>
