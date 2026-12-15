@@ -164,7 +164,7 @@ public class JCodeModelClassLoader extends ClassLoader {
 		while(it.hasNext()){
 			JResourceFile resourceFile = it.next();
 
-			if((resourceFile.name()).equals(name)){
+			if(Objects.equals(resourceFile.name(), name)){
 				return resourceFile;
 			}
 		}

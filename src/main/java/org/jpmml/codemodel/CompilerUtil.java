@@ -99,7 +99,7 @@ public class CompilerUtil {
 			JPackage _package;
 
 			String packageName = classObject.getPackageName();
-			if(("").equals(packageName)){
+			if(Objects.equals("", packageName)){
 				_package = codeModel.rootPackage();
 			} else
 
@@ -179,7 +179,7 @@ public class CompilerUtil {
 			public boolean contains(Location location, FileObject fileObject) throws IOException {
 				boolean result = super.contains(location, fileObject);
 
-				if((StandardLocation.SOURCE_PATH).equals(location)){
+				if(location == StandardLocation.SOURCE_PATH){
 					return (fileObject instanceof StringSourceFileObject);
 				}
 
@@ -190,7 +190,7 @@ public class CompilerUtil {
 			public Iterable<JavaFileObject> list(JavaFileManager.Location location, String packageName, Set<JavaFileObject.Kind> kinds, boolean recurse) throws IOException {
 				Iterable<JavaFileObject> result = super.list(location, packageName, kinds, recurse);
 
-				if((StandardLocation.CLASS_PATH).equals(location) && kinds.contains(JavaFileObject.Kind.CLASS)){
+				if((location == StandardLocation.CLASS_PATH) && kinds.contains(JavaFileObject.Kind.CLASS)){
 					Collection<ClassPathClassFileObject> classLoaderObjects = listClassFileObjects(packageName.replace('/', '.'), recurse);
 
 					if(classLoaderObjects.size() > 0){
@@ -204,7 +204,7 @@ public class CompilerUtil {
 			@Override
 			public String inferBinaryName(JavaFileManager.Location location, JavaFileObject fileObject){
 
-				if((StandardLocation.CLASS_PATH).equals(location) && (fileObject instanceof ClassPathClassFileObject)){
+				if((location == StandardLocation.CLASS_PATH) && (fileObject instanceof ClassPathClassFileObject)){
 					ClassPathClassFileObject classObject = (ClassPathClassFileObject)fileObject;
 
 					return classObject.getBinaryName();
@@ -216,7 +216,7 @@ public class CompilerUtil {
 			@Override
 			public JavaFileObject getJavaFileForInput(JavaFileManager.Location location, String name, Kind kind) throws IOException {
 
-				if((StandardLocation.CLASS_PATH).equals(location) && (JavaFileObject.Kind.CLASS).equals(kind)){
+				if((location == StandardLocation.CLASS_PATH) && (kind == JavaFileObject.Kind.CLASS)){
 					ClassPathClassFileObject classLoaderObject = getClassFileObject(name.replace('/', '.'));
 
 					if(classLoaderObject != null){
@@ -230,7 +230,7 @@ public class CompilerUtil {
 			@Override
 			public JavaFileObject getJavaFileForOutput(JavaFileManager.Location location, String name, JavaFileObject.Kind kind, FileObject sibling) throws IOException {
 
-				if((StandardLocation.CLASS_OUTPUT).equals(location) && (JavaFileObject.Kind.CLASS).equals(kind)){
+				if((location == StandardLocation.CLASS_OUTPUT) && (kind == JavaFileObject.Kind.CLASS)){
 					ByteArrayClassFileObject classObject = new ByteArrayClassFileObject(name);
 
 					classObjects.add(classObject);
@@ -247,7 +247,7 @@ public class CompilerUtil {
 				Collection<? extends Map.Entry<String, Collection<ClassPath.ClassInfo>>> entries = (classPathMap.asMap()).entrySet();
 
 				Set<ClassPathClassFileObject> result = entries.stream()
-					.filter(entry -> recurse ? (entry.getKey()).startsWith(packageName + ".") : (entry.getKey()).equals(packageName))
+					.filter(entry -> recurse ? (entry.getKey()).startsWith(packageName + ".") : Objects.equals(entry.getKey(), packageName))
 					.flatMap(entry -> (entry.getValue()).stream())
 					.map(classInfo -> new ClassPathClassFileObject(classInfo))
 					.collect(Collectors.toSet());
@@ -261,7 +261,7 @@ public class CompilerUtil {
 				Set<ClassPath.ClassInfo> classInfos = classPathMap.get(Reflection.getPackageName(name));
 				if(classInfos != null){
 					ClassPathClassFileObject result = classInfos.stream()
-						.filter(classInfo -> (classInfo.getName()).equals(name))
+						.filter(classInfo -> Objects.equals(classInfo.getName(), name))
 						.map(classInfo -> new ClassPathClassFileObject(classInfo))
 						.findFirst().orElse(null);
 
