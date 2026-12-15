@@ -111,10 +111,12 @@ public class CompilerUtil {
 		}
 	}
 
+	static
 	public Iterable<String> getOptions(){
 		return CompilerUtil.options;
 	}
 
+	static
 	public void setOptions(Iterable<String> options){
 		CompilerUtil.options = Objects.requireNonNull(options);
 	}
