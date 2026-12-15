@@ -36,7 +36,7 @@
 	<properties>
 		<guava.version>[21.0,)</guava.version>
 		<glassfish-codemodel.version>4.0.10</glassfish-codemodel.version>
-		<ecj.version>3.44.0</ecj.version>
+		<ecj.version>3.47.0</ecj.version>
 		<project.build.outputTimestamp>2026-02-05T18:51:48Z</project.build.outputTimestamp>
 	</properties>
 
