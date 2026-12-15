@@ -16,6 +16,7 @@ public class JBlockUtil {
 	private JBlockUtil(){
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	public void clear(JBlock block){
 		List<?> content;
@@ -36,6 +37,7 @@ public class JBlockUtil {
 		block.pos(content.size());
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	public <T> T insert(JBlock block, T object){
 
@@ -71,6 +73,7 @@ public class JBlockUtil {
 
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	public void generateBody(JBlock block, JFormatter formatter){
 

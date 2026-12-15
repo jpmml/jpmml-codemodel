@@ -172,6 +172,7 @@ public class JCodeModelClassLoader extends ClassLoader {
 		return null;
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	private byte[] toByteArray(JResourceFile resourceFile) throws Exception {
 		Class<?> clazz = resourceFile.getClass();

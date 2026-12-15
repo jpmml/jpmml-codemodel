@@ -15,6 +15,7 @@ public class JSwitchUtil {
 	private JSwitchUtil(){
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	public void chainCases(JSwitch switchStatement, JCase firstCase, JCase secondCase){
 		List<JCase> cases;

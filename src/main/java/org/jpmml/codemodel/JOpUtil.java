@@ -13,6 +13,7 @@ public class JOpUtil {
 	private JOpUtil(){
 	}
 
+	@SuppressWarnings("deprecation")
 	static
 	public boolean hasTopOp(JExpression expression){
 
